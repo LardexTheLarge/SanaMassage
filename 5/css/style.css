@@ -863,3 +863,24 @@ fieldset {
 
 @media (min-width: 1200px) {
 }
+
+/* --- responsive fixes: keep the right sidebar box inside its column --- */
+@media (min-width: 900px) {
+	.specials-box {
+		float: none;
+		width: auto;
+		max-width: 100%;
+		margin-left: 0;
+		box-sizing: border-box;
+	}
+	.specials-box img {
+		max-width: calc(100% - 1em);
+		height: auto;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+	.central-content {
+		margin-top: 0;
+	}
+}
