@@ -33,26 +33,22 @@ body {
   background-color: var(--green-light);
 }
 
-/* Background layer 1: light green with light purple lotus flowers */
+/* Background layer 1: light green hills with light purple lotus flowers */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
   background-color: var(--green-light);
-  background-image: radial-gradient(
-      circle at 15% 12%,
-      rgba(101, 143, 47, 0.22) 0 16%,
-      transparent 17%
-    ),
-    radial-gradient(
-      circle at 85% 78%,
-      rgba(101, 143, 47, 0.18) 0 22%,
-      transparent 23%
-    ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -95 140 105'%3E%3Cg fill='%23b98fd9' fill-opacity='.42'%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(-26)'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(26)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(-52)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(52)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, auto, 150px 112px;
-  background-repeat: no-repeat, no-repeat, repeat;
+  /* The lotus layer comes first, so it paints on top of the hills.
+     The second layer is one picture of three rows of hills:
+     a tall pale row at the back, a middle row, then small front hills.
+     Change the number before "vh" to make the hills taller or shorter. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -95 140 105'%3E%3Cg fill='%23b98fd9' fill-opacity='.42'%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(-26)'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(26)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(-52)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(52)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath fill='%23e3f0d4' d='M0 600 L0 350 C 40 220, 160 200, 250 300 C 330 390, 380 400, 450 330 C 560 220, 650 210, 740 320 C 820 415, 880 420, 960 340 C 1060 240, 1130 250, 1200 330 L1200 600 Z'/%3E%3Cpath fill='%23d2e6bc' d='M0 600 L0 460 C 60 360, 180 350, 260 440 C 340 530, 420 530, 500 455 C 590 370, 700 365, 780 450 C 860 535, 950 540, 1030 460 C 1110 380, 1160 390, 1200 450 L1200 600 Z'/%3E%3Cpath fill='%23c2dda4' d='M0 600 L0 560 C 40 500, 130 495, 175 550 C 215 600, 260 605, 300 555 C 345 500, 420 505, 460 560 C 500 615, 560 620, 600 565 C 650 505, 730 505, 780 560 C 830 615, 890 615, 930 558 C 980 495, 1060 500, 1100 555 C 1140 605, 1170 605, 1200 570 L1200 600 Z'/%3E%3C/svg%3E");
+  background-size: 150px 112px, 100% 62vh;
+  background-repeat: repeat, no-repeat;
+  background-position: 0 0, bottom center;
 }
 
 a {
