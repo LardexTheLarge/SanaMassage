@@ -27,6 +27,7 @@ body {
   font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
   font-size: 17px;
+  font-weight: 500;
   line-height: 1.65;
   color: var(--ink);
   background-color: var(--green-light);
@@ -41,13 +42,13 @@ body::before {
   background-color: var(--green-light);
   background-image: radial-gradient(
       circle at 15% 12%,
-      rgba(185, 143, 217, 0.4) 0 14%,
-      transparent 15%
+      rgba(101, 143, 47, 0.22) 0 16%,
+      transparent 17%
     ),
     radial-gradient(
       circle at 85% 78%,
-      rgba(185, 143, 217, 0.34) 0 20%,
-      transparent 21%
+      rgba(101, 143, 47, 0.18) 0 22%,
+      transparent 23%
     ),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -95 140 105'%3E%3Cg fill='%23b98fd9' fill-opacity='.42'%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(-26)'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(26)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(-52)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(52)'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 150px 112px;
@@ -287,7 +288,67 @@ a:focus {
   border-bottom: 1px solid var(--purple-deep);
 }
 
+.btn--lg {
+  padding: 16px 42px;
+  font-size: 1.2rem;
+}
+
+/* Gentle wave that draws the eye and keeps the press effect */
+.wave {
+  display: inline-block;
+  animation: wave 2.8s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-2deg) translateY(-4px);
+  }
+  40% {
+    transform: rotate(2deg) translateY(-1px);
+  }
+  60% {
+    transform: rotate(-1.4deg) translateY(-3px);
+  }
+  80% {
+    transform: rotate(1.4deg) translateY(0);
+  }
+}
+
+.cta {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.cta--home {
+  margin: 4px 0 22px;
+}
+
+.cta .btn {
+  margin: 0;
+}
+
+.gift-cta {
+  margin: 18px 0 4px;
+  text-align: center;
+}
+
+.gift-cta .imgbtn {
+  display: inline-block;
+}
+
+.gift-cta img {
+  width: 200px;
+}
+
 /* Aside card */
+.side {
+  text-align: center;
+}
+
 .side h2 {
   margin: 0 0 12px;
   font-size: 1.05rem;
@@ -305,7 +366,7 @@ a:focus {
   margin-top: 16px;
   font-weight: 700;
   color: var(--green-deep);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .side .note {
@@ -315,15 +376,59 @@ a:focus {
 
 .side .btns {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.side .btns .btn {
-  flex: 1 1 100%;
-  margin: 0;
-  text-align: center;
+/* Original MassageBook picture buttons */
+.imgbtn {
+  display: block;
+  line-height: 0;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.imgbtn img {
+  display: block;
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+}
+
+.imgbtn--book:hover,
+.imgbtn--book:focus {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px rgba(52, 116, 127, 0.35);
+  filter: brightness(1.06);
+}
+
+.imgbtn--gift:hover,
+.imgbtn--gift:focus {
+  transform: scale(1.06) rotate(-1.2deg);
+  box-shadow: 0 10px 18px rgba(176, 36, 36, 0.32);
+}
+
+/* Testimonial reviews */
+.review {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  background: #f4ebfb;
+  border-left: 5px solid var(--purple);
+  border-radius: 8px;
+}
+
+.review p {
+  margin: 0 0 8px;
+}
+
+.review p:last-child {
+  margin-bottom: 0;
+}
+
+.review-lead {
+  font-weight: 700;
 }
 
 /* Offers page */
@@ -353,6 +458,7 @@ a:focus {
 .offer-nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   margin-top: 12px;
@@ -379,6 +485,7 @@ a:focus {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--purple-deep);
+  text-decoration: none;
 }
 
 /* Footer */
@@ -434,5 +541,9 @@ a:focus {
   .btn:hover,
   .btn:active {
     transform: none;
+  }
+
+  .wave {
+    animation: none;
   }
 }
