@@ -11,6 +11,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png" />
     <link rel="manifest" href="favicon_io/site.webmanifest" />
+    <!-- The first photo is small after resizing: fetch it before the CSS -->
+    <link rel="preload" as="image" href="img/offers/1.webp" type="image/webp" fetchpriority="high" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -42,19 +44,34 @@
           <div class="prose">
             <div class="offers-gallery">
               <div class="offer-slide is-active">
-                <img src="img/offers/1.png" alt="Ray-Ban Meta glasses, Gen 2, with the charging case and lens cloth" />
+                <picture>
+                  <source srcset="img/offers/1.webp" type="image/webp" />
+                  <img src="img/offers/1.jpg" alt="Ray-Ban Meta glasses, Gen 2, with the charging case and lens cloth" width="1200" height="900" fetchpriority="high" decoding="async" />
+                </picture>
               </div>
               <div class="offer-slide">
-                <img src="img/offers/2.png" alt="Front view of the Ray-Ban Meta frames" />
+                <picture>
+                  <source srcset="img/offers/2.webp" type="image/webp" />
+                  <img src="img/offers/2.jpg" alt="Front view of the Ray-Ban Meta frames" width="1200" height="900" fetchpriority="low" decoding="async" />
+                </picture>
               </div>
               <div class="offer-slide">
-                <img src="img/offers/3.png" alt="Side view of the black Ray-Ban Meta frames" />
+                <picture>
+                  <source srcset="img/offers/3.webp" type="image/webp" />
+                  <img src="img/offers/3.jpg" alt="Side view of the black Ray-Ban Meta frames" width="1200" height="900" fetchpriority="low" decoding="async" />
+                </picture>
               </div>
               <div class="offer-slide">
-                <img src="img/offers/4.png" alt="Original Ray-Ban Meta Lens Cloth" />
+                <picture>
+                  <source srcset="img/offers/4.webp" type="image/webp" />
+                  <img src="img/offers/4.jpg" alt="Original Ray-Ban Meta Lens Cloth" width="1200" height="900" fetchpriority="low" decoding="async" />
+                </picture>
               </div>
               <div class="offer-slide">
-                <img src="img/offers/5.png" alt="Ray-Ban Meta Charging Case for Glasses" />
+                <picture>
+                  <source srcset="img/offers/5.webp" type="image/webp" />
+                  <img src="img/offers/5.jpg" alt="Ray-Ban Meta Charging Case for Glasses" width="1200" height="900" fetchpriority="low" decoding="async" />
+                </picture>
               </div>
               <div class="offer-nav">
                 <button type="button" class="btn btn--ghost" id="offer-prev" aria-label="Previous photo">&lsaquo; Prev</button>

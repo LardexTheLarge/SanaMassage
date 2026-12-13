@@ -458,6 +458,10 @@ a:focus {
   display: block;
 }
 
+.offer-slide picture {
+  display: block;
+}
+
 .offer-slide img {
   display: block;
   width: 100%;
