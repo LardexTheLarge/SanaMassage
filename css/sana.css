@@ -1,0 +1,438 @@
+/* SaNa Massage and Bodywork — site styles
+   Buttons and patterns follow the CSS conventions of the uiverse-io/galaxy repo. */
+
+:root {
+  --green-light: #eaf4dd;
+  --green-panel: #d4e7bd;
+  --green-mid: #5b8f23;
+  --green-dark: #3d6116;
+  --green-deep: #2f4d10;
+  --purple: #b98fd9;
+  --purple-deep: #6b4a86;
+  --paper: #fbfdf7;
+  --ink: #22301a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 16px 40px;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--green-light);
+}
+
+/* Background layer 1: light green with light purple lotus flowers */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--green-light);
+  background-image: radial-gradient(
+      circle at 15% 12%,
+      rgba(185, 143, 217, 0.4) 0 14%,
+      transparent 15%
+    ),
+    radial-gradient(
+      circle at 85% 78%,
+      rgba(185, 143, 217, 0.34) 0 20%,
+      transparent 21%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -95 140 105'%3E%3Cg fill='%23b98fd9' fill-opacity='.42'%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(-26)'/%3E%3Cellipse cx='0' cy='-40' rx='12' ry='40' transform='rotate(26)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(-52)'/%3E%3Cellipse cx='0' cy='-40' rx='11' ry='31' transform='rotate(52)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 150px 112px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+a {
+  color: var(--green-dark);
+}
+
+a:hover,
+a:focus {
+  color: var(--purple-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple-deep);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+/* Header */
+.site-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 26px 4px 10px;
+  text-align: center;
+}
+
+.brand {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--green-deep);
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  color: var(--purple-deep);
+}
+
+/* Top navigation */
+.topnav {
+  max-width: 1120px;
+  margin: 0 auto 14px;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topnav a {
+  display: block;
+  padding: 10px 16px;
+  border: 2px solid var(--green-mid);
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--green-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover,
+.topnav a:focus {
+  background: #f0f7e4;
+  color: var(--green-deep);
+}
+
+.topnav a.activenav {
+  background: var(--green-mid);
+  border-color: var(--green-deep);
+  color: #fff;
+}
+
+/* Background layer 2: smaller, slightly darker green panel */
+.stage {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px;
+  background: var(--green-panel);
+  border: 2px solid #c2dba6;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(47, 77, 16, 0.12);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  padding: 26px 28px;
+  background: var(--paper);
+  border: 1px solid #d9e6c6;
+  border-radius: 12px;
+  overflow-wrap: break-word;
+}
+
+.card h1 {
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--green-panel);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+/* Shared type — one font, one size scale everywhere */
+.card p,
+.card li,
+.card td,
+.card th {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.card p {
+  margin: 0 0 14px;
+}
+
+.card em {
+  color: #33422a;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose iframe {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 22px 0 10px;
+  color: var(--green-deep);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.prose li {
+  margin: 0 0 6px;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid #d9e6c6;
+  margin: 18px 0;
+}
+
+/* Buttons — square with rounded corners, from Uiverse.io by adamgiebl */
+.btn {
+  display: inline-block;
+  margin: 0 10px 10px 0;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--green-mid);
+  border-bottom: 5px solid var(--green-deep);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: 0 -1px var(--green-deep);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.btn:hover,
+.btn:active {
+  transform: translate(0, 5px);
+  border-bottom: 1px solid var(--green-mid);
+  color: #fff;
+}
+
+.btn--ghost {
+  background-color: var(--paper);
+  border: 2px solid var(--green-mid);
+  border-bottom: 5px solid var(--green-mid);
+  color: var(--green-dark);
+  text-shadow: none;
+}
+
+.btn--ghost:hover,
+.btn--ghost:active {
+  border-bottom: 1px solid var(--green-mid);
+  color: var(--green-deep);
+}
+
+.btn--purple {
+  background-color: var(--purple-deep);
+  border-bottom-color: #4a315e;
+  text-shadow: 0 -1px #4a315e;
+}
+
+.btn--purple:hover,
+.btn--purple:active {
+  border-bottom: 1px solid var(--purple-deep);
+}
+
+/* Aside card */
+.side h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.side p {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.side .label {
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--green-deep);
+  text-decoration: underline;
+}
+
+.side .note {
+  margin: 2px 0 12px;
+  color: #4a5a3d;
+}
+
+.side .btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.side .btns .btn {
+  flex: 1 1 100%;
+  margin: 0;
+  text-align: center;
+}
+
+/* Offers page */
+.offers-gallery {
+  margin: 0 0 18px;
+}
+
+.offer-slide {
+  display: none;
+}
+
+.offer-slide.is-active {
+  display: block;
+}
+
+.offer-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: #f1f7e8;
+  border: 1px solid #d9e6c6;
+  border-radius: 8px;
+}
+
+.offer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.offer-counter {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.offer-desc {
+  margin: 0 0 10px;
+}
+
+.offer-price {
+  margin: 0 0 14px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.offer-phone {
+  margin: 12px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--purple-deep);
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1120px;
+  margin: 18px auto 0;
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #3f5132;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+/* Small screens */
+@media (max-width: 860px) {
+  body {
+    padding: 0 10px 30px;
+    font-size: 16px;
+  }
+
+  .brand {
+    font-size: 1.6rem;
+  }
+
+  .stage {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .topnav a {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}
