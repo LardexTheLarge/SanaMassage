@@ -256,7 +256,7 @@ a:focus {
   border: none;
   border-radius: 6px;
   background-color: var(--green-mid);
-  border-bottom: 5px solid var(--green-deep);
+  box-shadow: 0 5px 0 var(--green-deep);
   color: #fff;
   font-family: inherit;
   font-size: 1rem;
@@ -265,39 +265,40 @@ a:focus {
   text-decoration: none;
   text-shadow: 0 -1px var(--green-deep);
   cursor: pointer;
-  transition: all 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s, color 0.1s;
 }
 
+/* The dark bar is a shadow, not a border: the press keeps the page still */
 .btn:hover,
 .btn:active {
   transform: translate(0, 5px);
-  border-bottom: 1px solid var(--green-mid);
+  box-shadow: 0 0 0 var(--green-deep);
   color: #fff;
 }
 
 .btn--ghost {
   background-color: var(--paper);
   border: 2px solid var(--green-mid);
-  border-bottom: 5px solid var(--green-mid);
+  box-shadow: 0 5px 0 var(--green-mid);
   color: var(--green-dark);
   text-shadow: none;
 }
 
 .btn--ghost:hover,
 .btn--ghost:active {
-  border-bottom: 1px solid var(--green-mid);
+  box-shadow: 0 0 0 var(--green-mid);
   color: var(--green-deep);
 }
 
 .btn--purple {
   background-color: var(--purple-deep);
-  border-bottom-color: #4a315e;
+  box-shadow: 0 5px 0 #4a315e;
   text-shadow: 0 -1px #4a315e;
 }
 
 .btn--purple:hover,
 .btn--purple:active {
-  border-bottom: 1px solid var(--purple-deep);
+  box-shadow: 0 0 0 #4a315e;
 }
 
 .btn--lg {
@@ -493,12 +494,35 @@ a:focus {
   color: var(--green-deep);
 }
 
+.offer-contact {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.offer-contact .btn {
+  margin: 0;
+}
+
 .offer-phone {
   margin: 12px 0 0;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--purple-deep);
   text-decoration: none;
+}
+
+/* Benefits page: two sections on a light purple panel */
+.benefit-block {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: #f4ebfb;
+  border: 1px solid var(--purple);
+  border-radius: 12px;
+}
+
+.benefit-block p:last-child,
+.benefit-block ul:last-child {
+  margin-bottom: 0;
 }
 
 /* Notice block: light purple, centered, with a button */
@@ -541,17 +565,6 @@ a:focus {
 .post-title {
   margin: 0;
   font-size: 1.15rem;
-}
-
-.post-date {
-  margin: 0;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--purple-deep);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
 .post p:last-child {
