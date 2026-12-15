@@ -157,10 +157,10 @@ a:focus {
   max-width: 1120px;
   margin: 0 auto;
   padding: 22px;
-  background: var(--green-panel);
-  border: 2px solid #c2dba6;
+  background: var(--green-mid);
+  border: 2px solid var(--green-dark);
   border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(47, 77, 16, 0.12);
+  box-shadow: 0 10px 26px rgba(47, 77, 16, 0.28);
 }
 
 .layout {
@@ -392,6 +392,67 @@ a:focus {
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
+}
+
+/* Yelp button above the aside */
+.side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-col .yelp {
+  margin: 0;
+  text-align: center;
+}
+
+.side-col .yelp a {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.side-col .yelp img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.side-col .yelp a:hover,
+.side-col .yelp a:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(34, 48, 26, 0.35);
+}
+
+/* Purple panels inside the aside */
+.side-panel {
+  margin: 0 0 14px;
+  padding: 14px 14px 12px;
+  background: #e6d2f6;
+  border: 1px solid var(--purple);
+  border-radius: 12px;
+}
+
+.side-panel:last-child {
+  margin-bottom: 0;
+}
+
+.side-panel > :first-child {
+  margin-top: 0;
+}
+
+.side-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.side-panel .label {
+  margin-top: 0;
+}
+
+.side-panel h2 {
+  margin-top: 0;
 }
 
 /* Original MassageBook picture buttons */
