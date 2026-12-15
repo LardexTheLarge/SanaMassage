@@ -34,9 +34,11 @@ body {
 }
 
 /* Background: one fixed garden picture behind the page.
-   A big green tree with lotus vines on the left, smaller trees with
-   lotus vines across the garden, and three green hills at the bottom.
-   The picture is img/garden.svg; tools/garden_gen.py builds it.
+   Version 2 (img/garden-v2.svg): purple lotus trees with lotus vines
+   wrapped around the trunks, lotuses growing out of the crowns, brown
+   trunks, thick grass at the tree bases, and darker hills.
+   Version 1 is kept at img/garden.svg. tools/garden_gen.py builds both
+   (`python3 tools/garden_gen.py all`).
    Change background-position to move the picture, or background-size
    to zoom it. */
 body::before {
@@ -45,7 +47,7 @@ body::before {
   inset: 0;
   z-index: -2;
   background-color: var(--green-light);
-  background-image: url("../img/garden.svg");
+  background-image: url("../img/garden-v2.svg");
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
