@@ -707,14 +707,33 @@ a:focus {
 .site-footer {
   max-width: 1120px;
   margin: 18px auto 0;
-  padding: 16px 8px;
+  padding: 16px 20px;
   text-align: center;
   font-size: 0.9rem;
-  color: #3f5132;
+  color: #fff;
+  background: var(--purple-deep);
+  border-radius: 14px;
 }
 
 .site-footer p {
   margin: 0 0 6px;
+}
+
+.site-footer p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #f1e6fb;
+}
+
+.site-footer :focus-visible {
+  outline-color: #fff;
 }
 
 /* Small screens */
