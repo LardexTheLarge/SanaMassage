@@ -452,6 +452,20 @@ a:focus {
   margin-top: 0;
 }
 
+/* Location map inside the address panel */
+.side-map {
+  margin: 10px 0 12px;
+}
+
+.side-map iframe {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: 1px solid var(--purple);
+  border-radius: 8px;
+  background: #f4ebfb;
+}
+
 /* Original MassageBook picture buttons */
 .imgbtn {
   display: block;
