@@ -34,8 +34,6 @@ body {
 }
 
 /* Background: one fixed lotus field photo behind the page (img/BG.jpg).
-   The earlier vector gardens are kept at img/garden-v2.svg and
-   img/garden.svg. tools/garden_gen.py builds both.
    Change background-position to move the picture, or background-size
    to zoom it. */
 body::before {
